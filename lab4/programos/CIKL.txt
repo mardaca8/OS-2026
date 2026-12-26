@@ -1,0 +1,25 @@
+; CIKL - ilgas skaičiavimas be įvedimo: išveda 1..5, tarp jų tuščias ciklas.
+; Paleidus dvi kopijas (RUN CIKL;RUN CIKL) matomas taimerio kvantų dalijimas.
+$DATA
+DW 0         ; 00  i
+DW 1         ; 01  konstanta 1
+DW 5         ; 02  N
+DW 0         ; 03  j
+DW 5         ; 04  vėlinimo ciklo ilgis
+DW 0         ; 05  konstanta 0
+$CODE
+LR05         ; 80  j := 0
+SR03         ; 81
+LR03         ; 82  vėlinimo ciklas
+AD01         ; 83
+SR03         ; 84
+CM04         ; 85
+JL82         ; 86
+LR00         ; 87  i := i + 1
+AD01         ; 88
+SR00         ; 89
+PN00         ; 8A
+LR00         ; 8B
+CM02         ; 8C  i < N ?
+JL80         ; 8D
+HALT         ; 8E

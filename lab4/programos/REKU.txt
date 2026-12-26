@@ -1,0 +1,12 @@
+; REKU - paleidžia save (RN), kol baigiasi vartotojo atmintis.
+; Atmintyje telpa 7 VM, todėl 7-oji negauna atminties vaikui ir gauna R=1.
+$DATA
+DB REKU      ; 00  paleidžiamos programos vardas
+DB R=$       ; 01  "R="
+DW           ; 02
+$CODE
+RN00         ; 80
+SR02         ; 81
+PD01         ; 82
+PN02         ; 83
+HALT         ; 84
